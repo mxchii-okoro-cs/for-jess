@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Jesus Christ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #060608;
+      --deep: #0d0d10;
+      --surface: #111115;
+      --gold: #c9a84c;
+      --gold-dim: #7a622a;
+      --cream: #f0ead8;
+      --cream-dim: #9a9080;
+      --white: #faf7f0;
+      --red: #8b1a1a;
+      --red-glow: #6b0f0f;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y mandatory;
+      overflow-y: scroll;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--cream);
+      font-family: 'EB Garamond', Georgia, serif;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      position: fixed;
+      width: 8px; height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease;
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 32px; height: 32px;
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: all 0.18s ease;
+    }
+
+    /* Sections */
+    section {
+      min-height: 100vh;
+      scroll-snap-align: start;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Noise overlay */
+    section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.4;
+    }
+
+    /* ===== SECTION 1: OPENING ===== */
+    #opening {
+      background: var(--black);
+      flex-direction: column;
+      text-align: center;
+    }
+
+    #opening .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.85) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    #opening .content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .for-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(0.7rem, 1.5vw, 0.9rem);
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      opacity: 0;
+      animation: fadeUp 1s ease 0.5s forwards;
+    }
+
+    .name-display {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 10vw, 9rem);
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      line-height: 1;
+      position: relative;
+    }
+
+    .name-display .char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    .name-display .space { display: inline-block; width: 0.3em; }
+
+    .subtitle-opening {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: var(--cream-dim);
+      opacity: 0;
+      animation: fadeUp 1s ease 2.8s forwards;
+      letter-spacing: 0.05em;
+    }
+
+    .gold-line {
+      width: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      animation: lineGrow 1.5s ease 2s forwards;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 3rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeIn 1s ease 4s forwards;
+    }
+
+    .scroll-hint span {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+    }
+
+    .scroll-arrow {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(180deg, var(--gold-dim), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    /* ===== SECTION 2: LOVE LETTER ===== */
+    #letter {
+      background: var(--deep);
+      align-items: flex-start;
+      padding: 8vh 0;
+    }
+
+    #letter .letter-wrap {
+      max-width: 720px;
+      width: 90%;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3rem;
+      opacity: 0;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      transform: translateY(20px);
+    }
+
+    .letter-para {
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+      line-height: 2.1;
+      color: var(--cream);
+      margin-bottom: 3rem;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .letter-para em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .pull-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.3;
+      text-align: center;
+      padding: 4rem 0;
+      border-top: 1px solid rgba(201,168,76,0.2);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      margin: 2rem 0 3rem;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1.2s ease, transform 1.2s ease;
+      position: relative;
+    }
+
+    .pull-quote::before {
+      content: '\201C';
+      font-size: 8rem;
+      color: rgba(201,168,76,0.08);
+      position: absolute;
+      top: -1rem;
+      left: -1rem;
+      line-height: 1;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .revealed { opacity: 1 !important; transform: translateY(0) !important; }
+
+    /* ===== SECTION 3: REASONS ===== */
+    #reasons {
+      background: var(--black);
+      align-items: flex-start;
+      padding: 8vh 0;
+    }
+
+    #reasons .reasons-wrap {
+      max-width: 760px;
+      width: 90%;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .reason-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+      position: relative;
+    }
+
+    .reason-item:last-child { border-bottom: none; }
+
+    .reason-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(4rem, 8vw, 6rem);
+      font-weight: 300;
+      color: rgba(201,168,76,0.07);
+      line-height: 1;
+      flex-shrink: 0;
+      min-width: 5rem;
+      text-align: right;
+      user-select: none;
+    }
+
+    .reason-text {
+      padding-top: 0.5rem;
+    }
+
+    .reason-text h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 2.8vw, 1.8rem);
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.3;
+      margin-bottom: 0.5rem;
+    }
+
+    .reason-text p {
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+      color: var(--cream-dim);
+      line-height: 1.8;
+      font-style: italic;
+    }
+
+    .reason-item.reason-final {
+      flex-direction: column;
+      text-align: center;
+      align-items: center;
+      padding: 4rem 0 2rem;
+      border-bottom: none;
+    }
+
+    .reason-item.reason-final .reason-text h3 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: var(--gold);
+      font-weight: 300;
+      font-style: italic;
+    }
+
+    /* ===== SECTION 4: QUOTE ===== */
+    #quote-screen {
+      background: var(--black);
+      text-align: center;
+    }
+
+    .big-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(2rem, 6vw, 5rem);
+      color: var(--white);
+      line-height: 1.4;
+      max-width: 800px;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      transform: scale(0.95);
+      transition: opacity 1.5s ease, transform 1.5s ease;
+    }
+
+    .big-quote em { color: var(--gold); font-style: italic; }
+
+    /* ===== SECTION 5: ENDING ===== */
+    #ending {
+      background: var(--black);
+      text-align: center;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    #ending .end-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .end-line {
+      width: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+      transition: width 1.5s ease;
+    }
+
+    .end-line.revealed { width: 200px; }
+
+    .end-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      opacity: 0;
+      transition: opacity 1.5s ease 0.3s;
+    }
+
+    .end-heart {
+      font-size: 1.5rem;
+      color: var(--red);
+      opacity: 0;
+      transition: opacity 1.5s ease 0.8s;
+      animation: heartbeat 2s ease-in-out infinite;
+    }
+
+    .end-message {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      color: var(--cream-dim);
+      opacity: 0;
+      transition: opacity 1.5s ease 1.2s;
+      max-width: 500px;
+      line-height: 1.6;
+      padding: 0 2rem;
+    }
+
+    .end-name.revealed,
+    .end-heart.revealed,
+    .end-message.revealed { opacity: 1; }
+
+    /* ===== DRAWING LINE BETWEEN SECTIONS ===== */
+    .line-divider {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      overflow: hidden;
+      z-index: 3;
+    }
+    .line-divider::after {
+      content: '';
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+      transform: translateX(-100%);
+      transition: transform 1.5s ease;
+    }
+    .line-divider.drawn::after { transform: translateX(0); }
+
+    /* ===== AMBIENT PARTICLES ===== */
+    .particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .particle {
+      position: absolute;
+      width: 1px; height: 1px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: float var(--dur) ease-in-out infinite var(--delay);
+      opacity: 0;
+    }
+
+    /* ===== KEYFRAMES ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes lineGrow {
+      from { width: 0; }
+      to { width: 200px; }
+    }
+    @keyframes charReveal {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.1); }
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.15); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.1); }
+      56% { transform: scale(1); }
+    }
+    @keyframes float {
+      0% { opacity: 0; transform: translateY(100vh) translateX(0); }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.2; }
+      100% { opacity: 0; transform: translateY(-10vh) translateX(var(--drift)); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- SECTION 1: OPENING -->
+  <section id="opening">
+    <div class="vignette"></div>
+    <div class="particles" id="particles1"></div>
+    <div class="content">
+      <div class="for-text">This is for</div>
+      <div class="name-display" id="nameDisplay" aria-label="Jesus Christ"></div>
+      <div class="gold-line" id="goldLine"></div>
+      <div class="subtitle-opening">this is for you.</div>
+    </div>
+    <div class="scroll-hint">
+      <span>scroll</span>
+      <div class="scroll-arrow"></div>
+    </div>
+    <div class="line-divider" id="line1"></div>
+  </section>
+
+  <!-- SECTION 2: LOVE LETTER -->
+  <section id="letter">
+    <div class="particles" id="particles2"></div>
+    <div class="letter-wrap">
+      <div class="section-eyebrow reveal-item">A letter to you</div>
+
+      <p class="letter-para reveal-item">
+        Jesus Christ — I don't always have the right words, but <em>you</em> make me want to find them.
+        You came into my life and quietly rearranged everything. Not loudly, not all at once —
+        but slowly, like light finding its way through a closed room. I didn't notice at first.
+        Then suddenly I did, and everything looked different.
+      </p>
+
+      <div class="pull-quote reveal-item">
+        "You are the kind of person that makes ordinary moments feel like they matter."
+      </div>
+
+      <p class="letter-para reveal-item">
+        Loving you isn't something I have to try at. It happens the way breathing does —
+        naturally, without effort, without thinking. You make me better. Not because you ask me to be,
+        but because being near you makes me <em>want</em> to be. That is the most rare and beautiful thing
+        one person can do for another.
+      </p>
+
+      <p class="letter-para reveal-item">
+        I don't know what I did to deserve someone like you. But I know this —
+        whatever happens, whatever comes — I am grateful. Deeply, completely, unconditionally grateful.
+        For your voice. For your laugh. For the way you exist so <em>fully</em> in the world.
+        For every single moment you chose to let me in.
+      </p>
+    </div>
+    <div class="line-divider" id="line2"></div>
+  </section>
+
+  <!-- SECTION 3: REASONS -->
+  <section id="reasons">
+    <div class="particles" id="particles3"></div>
+    <div class="reasons-wrap">
+      <div class="section-eyebrow reveal-item">Why I love you</div>
+
+      <div class="reason-item reveal-item">
+        <div class="reason-num">01</div>
+        <div class="reason-text">
+          <h3>The way you make me feel seen.</h3>
+          <p>Not just heard — actually seen. Like you look at me and understand something I haven't even said yet.</p>
+        </div>
+      </div>
+
+      <div class="reason-item reveal-item">
+        <div class="reason-num">02</div>
+        <div class="reason-text">
+          <h3>Your laugh. Specifically your laugh.</h3>
+          <p>It is completely unfair how much I love the sound of it. I would do embarrassing things just to hear it again.</p>
+        </div>
+      </div>
+
+      <div class="reason-item reveal-item">
+        <div class="reason-num">03</div>
+        <div class="reason-text">
+          <h3>You love deeply and without apology.</h3>
+          <p>In a world that asks people to be guarded, you love fully. That kind of courage is rare. It is beautiful.</p>
+        </div>
+      </div>
+
+      <div class="reason-item reveal-item">
+        <div class="reason-num">04</div>
+        <div class="reason-text">
+          <h3>The small things you do without knowing.</h3>
+          <p>The way you check on people. The way you remember things. The way you show up. You do it like it's nothing. It is everything.</p>
+        </div>
+      </div>
+
+      <div class="reason-item reveal-item">
+        <div class="reason-num">05</div>
+        <div class="reason-text">
+          <h3>You make ordinary time feel sacred.</h3>
+          <p>Sitting in silence with you. Sharing food. Getting lost somewhere. Nothing special on paper. Everything in person.</p>
+        </div>
+      </div>
+
+      <div class="reason-item reveal-item">
+        <div class="reason-num">06</div>
+        <div class="reason-text">
+          <h3>The way you handle hard things.</h3>
+          <p>With grace. With honesty. With a quiet strength that makes me want to be stronger too.</p>
+        </div>
+      </div>
+
+      <div class="reason-item reason-final reveal-item">
+        <div class="reason-text">
+          <h3>Because it is you. It has always been you.</h3>
+        </div>
+      </div>
+    </div>
+    <div class="line-divider" id="line3"></div>
+  </section>
+
+  <!-- SECTION 4: CINEMATIC QUOTE -->
+  <section id="quote-screen">
+    <div class="particles" id="particles4"></div>
+    <div class="big-quote reveal-item">
+      "I would choose you. <em>In every version of my life.</em> In every world that ever existed — I would find you, and I would choose you."
+    </div>
+    <div class="line-divider" id="line4"></div>
+  </section>
+
+  <!-- SECTION 5: ENDING -->
+  <section id="ending">
+    <div class="particles" id="particles5"></div>
+    <div class="end-content">
+      <div class="end-line reveal-item"></div>
+      <div class="end-name reveal-item">Jesus Christ</div>
+      <div class="end-heart reveal-item">♥</div>
+      <div class="end-message reveal-item">
+        Thank you for being the love of my life.
+      </div>
+      <div class="end-line reveal-item" style="transition-delay: 1.8s"></div>
+    </div>
+  </section>
+
+  <script>
+    // ---- Cursor ----
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+    (function animRing() {
+      rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(animRing);
+    })();
+
+    // ---- Name typewriter ----
+    const name = 'Jesus Christ';
+    const container = document.getElementById('nameDisplay');
+    let i = 0;
+    function typeName() {
+      if (i >= name.length) return;
+      const ch = name[i];
+      if (ch === ' ') {
+        const sp = document.createElement('span');
+        sp.className = 'space'; container.appendChild(sp);
+      } else {
+        const span = document.createElement('span');
+        span.className = 'char'; span.textContent = ch;
+        span.style.animation = `charReveal 0.5s ease ${0.1}s forwards`;
+        container.appendChild(span);
+      }
+      i++;
+      setTimeout(typeName, ch === ' ' ? 120 : 90);
+    }
+    setTimeout(typeName, 1200);
+
+    // ---- Particles ----
+    function makeParticles(containerId, count) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.setProperty('--dur', (8 + Math.random() * 12) + 's');
+        p.style.setProperty('--delay', '-' + (Math.random() * 12) + 's');
+        p.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+        el.appendChild(p);
+      }
+    }
+    makeParticles('particles1', 20);
+    makeParticles('particles2', 12);
+    makeParticles('particles3', 10);
+    makeParticles('particles4', 25);
+    makeParticles('particles5', 18);
+
+    // ---- Intersection Observer ----
+    const revealItems = document.querySelectorAll('.reveal-item');
+    const lineItems = document.querySelectorAll('.line-divider');
+    let delays = {};
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const parent = el.closest('section');
+        const siblings = parent ? Array.from(parent.querySelectorAll('.reveal-item')) : [];
+        const idx = siblings.indexOf(el);
+        const delay = idx * 180;
+        setTimeout(() => {
+          el.classList.add('revealed');
+        }, delay);
+        observer.unobserve(el);
+      });
+    }, { threshold: 0.15 });
+
+    revealItems.forEach(el => observer.observe(el));
+
+    const lineObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('drawn');
+          lineObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    lineItems.forEach(el => lineObserver.observe(el));
+  </script>
+</body>
+</html>
